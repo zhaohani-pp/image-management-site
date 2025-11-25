@@ -1,0 +1,114 @@
+@import './base.css';
+
+/* ==== 关键修复：全局重置 ====
+  确保 html 和 body 占满屏幕，并且没有外边距。
+  (如果 './base.css' 已经做了，这里再次确保也没问题)
+*/
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  /* 默认为白色背景，除非被 body.home-bg 覆盖 */
+  background-color: #f8fafc; 
+}
+
+/* ==== 关键修复：#app 容器 ====
+  移除所有宽度限制和居中，使其成为全屏应用的基础
+*/
+#app {
+  width: 100%;
+  min-height: 100vh; /* 最小高度为整个视口 */
+  font-weight: normal;
+
+  /* 使用 flex 布局，确保内部内容（如 Header + RouterView + Footer）
+    可以垂直排列并撑满高度
+  */
+  display: flex;
+  flex-direction: column; 
+}
+
+/* ===== 链接样式 (保留) ===== */
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+/* ==== 关键修复：移除默认媒体查询 ====
+  删除了 Vue 默认模板中 @media (min-width: 1024px) 里的
+  body { display: flex } 和 #app { display: grid }，
+  因为它们会破坏您的全屏布局。
+*/
+
+
+/* =================================
+  ===== 您自定义的样式 (全部保留) =====
+  =================================
+*/
+
+/* 顶部导航与卡片统一圆角与边框 */
+.app-header {
+  background: #fff0f5; /* 淡粉背景 */
+  border-bottom: 1px solid #ffd1e1; /* 粉色边框 */
+}
+
+.card {
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+
+/* 统一主色使用（兼容项目中 .green 类）*/
+.green {
+  color: var(--color-primary);
+}
+
+/* 按钮与交互 hover 效果统一为粉色调 */
+a:hover {
+  color: var(--color-primary);
+}
+
+/* 文本与标题排版优化 */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+p, label, input, button {
+  font-size: 14px;
+}
+
+/* 首页整页背景：在 home 路由时给 body 添加类名 */
+body.home-bg {
+  /*
+  background:
+    linear-gradient(to bottom, rgba(255, 77, 141, 0.12), rgba(255, 77, 141, 0.18)),
+    url('/home-bg.JPG') center/cover no-repeat fixed;
+  */
+
+  /* === 修正后的规则 === */
+  /* 1. 设置一个匹配主题的底色，防止图片加载时闪烁白底 */
+  background-color: #fff0f5; /* 淡粉色底 */
+
+  /* 2. 分别设置背景层 */
+  background-image:
+    linear-gradient(to bottom, rgba(255, 77, 141, 0.12), rgba(255, 77, 141, 0.18)), /* 渐变层 */
+    url('/home-bg.JPG'); /* 图片层 */
+
+  /* 3. 分别设置背景层属性（按顺序） */
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+  
+  /* 4. (关键) 将两层都设置为 fixed (固定) */
+  background-attachment: fixed, fixed;
+}
